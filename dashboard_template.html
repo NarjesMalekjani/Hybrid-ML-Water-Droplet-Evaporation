@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water droplet | Hybrid ML beyond the training range</title>
+<style>
+:root{color-scheme:light;--ink:#172e43;--muted:#52677b;--line:#dbe4eb;--paper:#fff;--bg:#edf3f6;--ann:#bb520d;--hybrid:#087c70;--dim:#3965af;--frozen:#667789;--train:#edf6fb;--extra:#fff1df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1180px;margin:auto;padding:28px 28px 36px}header{background:#16334b;color:#fff;padding:27px 30px;border-radius:20px;position:relative;overflow:hidden}header:after{content:"";position:absolute;right:-34px;top:-95px;width:280px;height:280px;border:45px solid #244e65;border-radius:50%;opacity:.55;pointer-events:none}.eyebrow{font-size:11px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:#b1dedc}h1{font-size:clamp(26px,4vw,36px);line-height:1.2;letter-spacing:-.03em;margin:10px 0 11px;max-width:900px;position:relative;z-index:1}header p{max-width:820px;margin:0;color:#dce7ed;position:relative;z-index:1}h2{font-size:21px;letter-spacing:-.02em;margin:0 0 6px}h3{font-size:16px;margin:0}p{margin:8px 0}.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:18px}.section-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.tag{display:inline-block;font-size:11px;font-weight:750;letter-spacing:.035em;text-transform:uppercase;padding:5px 9px;border-radius:6px;white-space:nowrap;background:#e8f1f5;color:#36566d}.muted{color:var(--muted);font-size:13px}.benchmark-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:20px}.benchmark-panel h3{margin-bottom:3px}.range-label{font-size:12px;color:var(--muted);margin-bottom:14px}.bar-row{display:grid;grid-template-columns:145px 1fr 62px;gap:10px;align-items:center;margin:10px 0;font-size:13px}.bar-track{background:#eff3f6;height:15px;border-radius:3px;overflow:hidden}.bar-fill{height:100%;border-radius:2px}.bar-value{font-variant-numeric:tabular-nums;text-align:right;font-weight:750}.axis-row{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-left:155px;margin-right:72px;border-top:1px solid var(--line);padding-top:4px}.benchmark-takeaway{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;background:#eaf6f2;color:#19594f;padding:12px 16px;border-radius:9px;margin-top:17px}.benchmark-takeaway strong{font-size:21px;letter-spacing:-.02em}.source-note{margin-top:13px;font-size:12px;color:var(--muted)}code{font:12px ui-monospace,monospace;background:#eff3f6;border-radius:4px;padding:1px 4px}a{color:#235e85;text-underline-offset:3px}.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:17px 0 14px}label{font-size:12px;font-weight:700;color:#3a5368}select{font:600 14px system-ui;width:100%;padding:10px 11px;background:#fff;color:var(--ink);border:1px solid #bacbd8;border-radius:7px;margin-top:5px}select:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #509ed0;outline-offset:3px}.selection-summary{background:#f3f6f8;padding:10px 13px;border-radius:7px;font-size:13px;margin:13px 0;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}.domain{font-weight:750}.error-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}.error-panel{border:1px solid var(--line);border-radius:10px;overflow:hidden}.panel-heading{padding:10px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--train)}.error-panel.extra .panel-heading{background:var(--extra)}.panel-title{font-size:13px;font-weight:750}.panel-range{font-size:11px;font-weight:650;color:#52677b}.panel-max{font-size:11px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.panel-max strong{font-size:15px}.error-panel svg{display:block;width:100%;height:auto}.focus-readout{font-size:12px;padding:0 14px 10px;min-height:28px;font-variant-numeric:tabular-nums}.formula{font-size:12px;color:var(--muted);margin-top:10px}.scale-note{font-size:12px;margin:12px 0 0;color:var(--muted)}.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.mini-grid .card{margin-top:0}.flow{background:#f3f6f8;border-radius:8px;margin-top:12px;padding:11px 13px;font-size:13px}.flow strong{display:block;font-size:12px;margin-bottom:4px}.hybrid-text{color:var(--hybrid)}.ann-text{color:var(--ann)}.details-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px;font-variant-numeric:tabular-nums}.details-table th,.details-table td{text-align:right;border-bottom:1px solid #e6ecf1;padding:7px 4px}.details-table th:first-child,.details-table td:first-child{text-align:left}.details-table th{color:#52677b;font-weight:650}.animation{display:flex;gap:18px;align-items:center}.animation svg{width:85px;height:100px;flex-shrink:0}.animation-controls{flex:1}input[type=range]{width:100%;accent-color:var(--hybrid);margin:8px 0}button{font:650 12px system-ui;border:0;border-radius:6px;background:#117c72;color:#fff;padding:9px 13px;cursor:pointer}.small{font-size:12px}details{margin-top:14px}summary{font-size:13px;font-weight:700;cursor:pointer}footer{font-size:12px;color:var(--muted);padding:17px 4px 0}#pointTable{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}#pointTable td,#pointTable th{padding:6px 9px;border-bottom:1px solid var(--line);text-align:right}#pointTable td:first-child,#pointTable th:first-child{text-align:left}.table-scroll{overflow:auto}#errorSection{scroll-margin-top:15px}
+@media(max-width:850px){main{padding:20px}.bar-row{grid-template-columns:122px 1fr 55px;font-size:12px;gap:7px}.axis-row{margin-left:129px;margin-right:62px}.benchmark-grid{gap:20px}.tag{white-space:normal}.panel-heading{padding:10px}.panel-max strong{font-size:13px}.panel-title{font-size:12px}.mini-grid{grid-template-columns:1fr}}
+@media(max-width:620px){main{padding:12px}header{padding:23px 20px}h1{font-size:28px}.card{padding:18px}.section-top{display:block}.tag{margin-top:8px}.benchmark-grid,.error-grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.benchmark-panel+ .benchmark-panel{border-top:1px solid var(--line);padding-top:18px}.error-panel{max-width:100%}.benchmark-takeaway strong{font-size:20px}.bar-row{grid-template-columns:128px 1fr 58px}.axis-row{margin-left:135px;margin-right:65px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="eyebrow">Water droplet evaporation · Hybrid machine learning</div><h1>Physics helps beyond the training range.</h1><p>In this saved synthetic benchmark, the Hybrid ANN has lower prediction error at unseen temperatures. Compare the held-out results, then explore errors at individual operating conditions.</p></header>
+
+<section class="card" aria-labelledby="benchmarkTitle">
+<div class="section-top"><div><h2 id="benchmarkTitle">1. Held-out benchmark: mean error</h2><p class="muted">Mean absolute percentage error (MAPE) against the numerical reference. Lower is better.</p></div><span class="tag">400 held-out samples per range</span></div>
+<div id="benchmark" class="benchmark-grid"></div>
+<div class="benchmark-takeaway"><strong id="benchmarkRatio"></strong><span>lower extrapolation MAPE for Hybrid vs Data-driven ANN</span></div>
+<p class="source-note">Source: <a href="example_metrics.csv">example_metrics.csv</a> · one saved run, seed 42 · independent test sets. These aggregate values stay fixed when the controls below change.</p>
+</section>
+
+<section id="errorSection" class="card" aria-labelledby="errorTitle">
+<div class="section-top"><div><h2 id="errorTitle">2. Temperature sweep: error at each condition</h2><p class="muted">Separate model panels reveal the gap. Every panel uses the same zero-based error scale.</p></div><span class="tag">Selected slice of the 720-case grid</span></div>
+<div class="controls">
+<label for="D">Initial diameter (µm)<select id="D"></select></label>
+<label for="U">Air velocity (m/s)<select id="U"></select></label>
+<label for="W">Humidity (g/kg dry air)<select id="W"></select></label>
+<label for="T">Focus temperature (°C)<select id="T"></select></label>
+</div>
+<div class="selection-summary"><span id="sliceLabel"></span><span id="domain" class="domain"></span></div>
+<div class="error-grid" id="errorGrid"></div>
+<p class="scale-note" id="scaleNote"></p>
+<p class="formula">Absolute percentage error (APE) = 100 × |predicted lifetime − reference lifetime| / reference lifetime. Each dot is one stored prediction; lines connect dots within a range only. The 90–95°C gap is not connected.</p>
+<p class="source-note">These discrete grid cases are separate from the 400-sample held-out test sets above. “Training range” describes temperature coverage; the plotted dots are not training-set error measurements.</p>
+<details><summary>Inspect the exact errors at all nine temperatures</summary><div class="table-scroll"><table id="pointTable"><thead><tr><th>Temperature / range</th><th>Data-driven APE (%)</th><th>Hybrid APE (%)</th></tr></thead><tbody id="pointRows"></tbody></table></div></details>
+</section>
+
+<div class="mini-grid">
+<section class="card" aria-labelledby="howTitle"><h2 id="howTitle">Why the models differ</h2><div class="flow"><strong class="ann-text">Data-driven ANN</strong>Operating conditions → ANN → lifetime</div><div class="flow"><strong class="hybrid-text">Hybrid ANN</strong>Physics lifetime × exp(learned ANN correction) → lifetime</div><p class="muted">The ANN learns the discrepancy between a frozen-coefficient physics approximation and a numerical reference that updates heat and mass transfer during shrinkage.</p></section>
+<section class="card" aria-labelledby="focusTitle"><h2 id="focusTitle">Selected condition</h2><p class="muted" id="focusLabel"></p><table class="details-table"><thead><tr><th>Predictor</th><th>Lifetime (s)</th><th>APE (%)</th></tr></thead><tbody id="focusRows"></tbody></table></section>
+</div>
+<details class="card"><summary>Explore the frozen-physics droplet animation</summary><p class="muted">A supporting illustration of the frozen-coefficient d² law. ANN models predict lifetime only.</p><div class="animation"><svg viewBox="0 0 85 100" role="img" aria-label="Shrinking droplet under the frozen physics approximation"><circle cx="42" cy="43" r="34" fill="#e2eaf0"/><circle id="drop" cx="42" cy="43" r="34" fill="#3985ad"/><text id="diam" x="42" y="94" text-anchor="middle" font-size="12" fill="#172e43"></text></svg><div class="animation-controls"><label for="slider">Elapsed time: <span id="time"></span><input id="slider" type="range" min="0" max="1000" value="0"></label><button type="button" id="play">Play drying</button></div></div></details>
+<footer>Independent educational demo · synthetic physics-generated data · no experimental validation. See README and notebook for data generation, assumptions and references. All calculations shown here use stored predictions; no network is trained in the browser.</footer>
+</main>
+<script id="grid-data" type="application/json">__GRID_JSON__</script>
+<script id="metrics-data" type="application/json">__METRICS_JSON__</script>
+<script>
+'use strict';
+const grid=JSON.parse(document.getElementById('grid-data').textContent);
+const metrics=JSON.parse(document.getElementById('metrics-data').textContent);
+const choices={T:[35,50,70,90,95,110,120,130,145],D:[80,200,450,600,800],U:[0.15,0.5,1.5,2.5],W:[4,10,14,18]};
+const models=[{name:'Frozen physics',index:1,color:'#667789'},{name:'Data-driven ANN',index:2,color:'#bb520d'},{name:'Dimensionless ANN',index:3,color:'#3965af'},{name:'Hybrid ANN',index:4,color:'#087c70'}];
+const ranges=[{key:'training',name:'Training temperature range',short:'Training range',split:'Interpolation',min:35,max:90,temps:[35,50,70,90]},{key:'extra',name:'Extrapolation · unseen temperatures',short:'Extrapolation',split:'Extrapolation',min:95,max:145,temps:[95,110,120,130,145]}];
+const el=id=>document.getElementById(id);
+const ape=(prediction,reference)=>100*Math.abs(prediction-reference)/reference;
+const metric=(split,method)=>{const entry=metrics.find(m=>m.Split===split&&m.Method===method);if(!entry||!Number.isFinite(entry.MAPE))throw new Error('Missing benchmark metric: '+split+' / '+method);return entry.MAPE;};
+const fmt=x=>x.toFixed(2);
+let row=[],timer=null;
+
+function renderBenchmark(){
+ const max=Math.max(...metrics.map(m=>m.MAPE)),limit=Math.ceil(max/2)*2;
+ el('benchmark').innerHTML=ranges.map(range=>`<div class="benchmark-panel" data-split="${range.split}"><h3>${range.split==='Interpolation'?'Held-out interpolation':'Held-out extrapolation'}</h3><div class="range-label">${range.min}–${range.max}°C · 400 independent test samples</div>${models.map(model=>{const value=metric(range.split,model.name);return `<div class="bar-row" data-method="${model.name}" data-mape="${value}"><span style="${model.index===4?'font-weight:750;color:#087c70':''}">${model.name}</span><div class="bar-track" role="img" aria-label="${model.name}: ${fmt(value)} percent MAPE"><div class="bar-fill" style="background:${model.color};width:${100*value/limit}%"></div></div><span class="bar-value">${fmt(value)}%</span></div>`;}).join('')}<div class="axis-row"><span>0</span><span>${limit/2}</span><span>${limit}% MAPE</span></div></div>`).join('');
+ const ratio=metric('Extrapolation','Data-driven ANN')/metric('Extrapolation','Hybrid ANN');
+ el('benchmarkRatio').textContent=ratio.toFixed(1)+'×';
+}
+function getSweep(){return choices.T.map(T=>{const values=grid[[T,el('D').value,el('U').value,el('W').value].join('|')];if(!values)throw new Error('Missing grid case');return {T,values,data:ape(values[2],values[0]),hybrid:ape(values[4],values[0])};});}
+function scaleLimit(max){if(max<=1)return 1;if(max<=2)return 2;if(max<=5)return 5;return Math.ceil(max/10)*10;}
+function chartPanel(model,range,points,limit){
+ const W=510,H=232,left=61,right=34,top=28,bottom=51,pw=W-left-right,ph=H-top-bottom;
+ const x=T=>left+(T-range.min)/(range.max-range.min)*pw;
+ const y=e=>top+ph-(e/limit)*ph;
+ const values=points.filter(p=>range.temps.includes(p.T));
+ const max=Math.max(...values.map(p=>p[model.key]));
+ const focus=values.find(p=>p.T===+el('T').value);
+ const panelId=model.key+'-'+range.key;
+ const tickFmt=v=>limit<=2?v.toFixed(2):String(v);
+ let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${panelId}-title ${panelId}-desc"><title id="${panelId}-title">${model.name}: ${range.short}, ${range.min} to ${range.max} degrees Celsius</title><desc id="${panelId}-desc">Absolute percentage error in percent. Common scale 0 to ${limit} percent. ${values.map(p=>p.T+' degrees: '+fmt(p[model.key])+' percent').join('; ')}.</desc>`;
+ for(let i=0;i<=4;i++){const value=limit*i/4,yy=y(value);svg+=`<line x1="${left}" x2="${W-right}" y1="${yy}" y2="${yy}" stroke="#dde6ed"/><text x="${left-9}" y="${yy+4}" text-anchor="end" font-size="11" fill="#52677b">${tickFmt(value)}</text>`;}
+ svg+=`<text x="${left}" y="15" font-size="11" fill="#3b5368">Absolute percentage error (%)</text><line x1="${left}" x2="${W-right}" y1="${y(0)}" y2="${y(0)}" stroke="#9db0be"/>`;
+ for(const p of values)svg+=`<line x1="${x(p.T)}" x2="${x(p.T)}" y1="${y(0)}" y2="${y(0)+4}" stroke="#9db0be"/><text x="${x(p.T)}" y="${H-bottom+20}" text-anchor="middle" font-size="11" fill="#52677b">${p.T}</text>`;
+ svg+=`<text x="${left+pw/2}" y="${H-7}" text-anchor="middle" font-size="11" fill="#52677b">Air temperature (°C)</text>`;
+ if(focus)svg+=`<line x1="${x(focus.T)}" x2="${x(focus.T)}" y1="${top}" y2="${y(0)}" stroke="#52677b" stroke-dasharray="3 4"/>`;
+ svg+=`<polyline points="${values.map(p=>x(p.T)+','+y(p[model.key])).join(' ')}" fill="none" stroke="${model.color}" stroke-width="2.5"/>`;
+ for(const p of values){const value=p[model.key],selected=p===focus,cy=y(value);svg+=`<circle data-temperature="${p.T}" data-ape="${value}" cx="${x(p.T)}" cy="${cy}" r="${selected?5.5:4}" fill="${model.color}" stroke="#fff" stroke-width="1.5"><title>${model.name} · ${p.T}°C · ${fmt(value)}% APE</title></circle><text x="${x(p.T)}" y="${Math.max(top+11,cy-11)}" text-anchor="middle" font-size="11" font-weight="650" fill="${model.color}">${fmt(value)}%</text>`;}
+ svg+='</svg>';
+ return `<section class="error-panel ${range.key==='extra'?'extra':'training'}" data-model="${model.name}" data-range="${range.key}" data-y-max="${limit}"><div class="panel-heading"><div><div class="panel-title" style="color:${model.color}">${model.name}</div><div class="panel-range">${range.short} · ${range.min}–${range.max}°C</div></div><div class="panel-max">Max APE<br><strong>${fmt(max)}%</strong></div></div>${svg}<div class="focus-readout">${focus?`Focus ${focus.T}°C: <strong style="color:${model.color}">${fmt(focus[model.key])}% APE</strong>`:'Focus temperature is in the other range.'}</div></section>`;
+}
+function refresh(){
+ clearInterval(timer);timer=null;el('play').textContent='Play drying';
+ row=grid[[el('T').value,el('D').value,el('U').value,el('W').value].join('|')];
+ if(!row)throw new Error('Missing selected condition');
+ const points=getSweep(),limit=scaleLimit(Math.max(...points.flatMap(p=>[p.data,p.hybrid])));
+ el('sliceLabel').textContent=`${el('D').value} µm diameter · ${el('U').value} m/s air · ${el('W').value} g/kg dry air`;
+ el('domain').textContent=`Focus: ${el('T').value}°C · ${+el('T').value<=90?'Training temperature range':'Extrapolation'}`;
+ const comparison=[{name:'Data-driven ANN',key:'data',color:'#bb520d'},{name:'Hybrid ANN',key:'hybrid',color:'#087c70'}];
+ el('errorGrid').innerHTML=comparison.flatMap(model=>ranges.map(range=>chartPanel(model,range,points,limit))).join('');
+ el('scaleNote').textContent=`Shared y-axis: 0–${limit}% APE in all four panels. The scale updates with diameter, velocity and humidity, and stays fixed when focus temperature changes. Dot labels show exact errors rounded to two decimals.`;
+ el('pointRows').innerHTML=points.map(p=>`<tr><td>${p.T}°C · ${p.T<=90?'Training range':'Extrapolation'}</td><td>${p.data.toFixed(4)}</td><td>${p.hybrid.toFixed(4)}</td></tr>`).join('');
+ el('focusLabel').textContent=`${el('T').value}°C · ${el('D').value} µm · ${el('U').value} m/s · ${el('W').value} g/kg dry air`;
+ el('focusRows').innerHTML=[{name:'Numerical reference',index:0,color:'#172e43'},...models].map(model=>`<tr><td style="color:${model.color}">${model.name}</td><td>${fmt(row[model.index])}</td><td>${model.index===0?'—':fmt(ape(row[model.index],row[0]))}</td></tr>`).join('');
+ el('slider').value=0;draw();
+}
+function draw(){const time=row[1]*el('slider').value/1000,ratio=Math.sqrt(Math.max(0,1-time/row[1]));el('time').textContent=fmt(time)+' s';el('drop').setAttribute('r',34*ratio);el('diam').textContent=(+el('D').value*ratio).toFixed(0)+' µm';}
+for(const [id,values] of Object.entries(choices)){for(const value of values){const option=document.createElement('option');option.value=value;option.textContent=value;el(id).append(option);}el(id).addEventListener('change',refresh);}
+for(const [id,value] of Object.entries({T:120,D:450,U:1.5,W:10}))el(id).value=value;
+el('slider').addEventListener('input',draw);
+el('play').addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;el('play').textContent='Play drying';return;}el('slider').value=0;el('play').textContent='Stop';timer=setInterval(()=>{el('slider').value=+el('slider').value+8;draw();if(+el('slider').value>=1000){clearInterval(timer);timer=null;el('play').textContent='Play drying';}},35);});
+renderBenchmark();refresh();
+</script>
+</body>
+</html>
